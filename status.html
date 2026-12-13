@@ -48,9 +48,28 @@
 <div class="scroll"><table><thead><tr><th>Service</th><th>Uptime</th><th>CPU time</th><th>RSS</th><th>Peak RSS</th><th>Restarts</th></tr></thead><tbody id="services"></tbody></table></div>
 <small>Memory peaks sampled every 100 ms. Web restarts retain the network driver and signer.</small>
 </section>
-<section class="plot"><h2>Resource pressure</h2><dl>
+<section class="plot"><h2>Resource pressure</h2><small id="scope">Refusals since kernel boot</small><dl>
 <dt>Peak managed RAM in use</dt><dd id="high">—</dd><dt>Program frame refusals</dt><dd id="framesLost">—</dd>
-<dt>Job quota refusals</dt><dd id="charges">—</dd><dt>Stack drops</dt><dd id="stackDrop">—</dd>
+<dt>Job quota refusals</dt><dd id="charges">—</dd><dt>Stack discards (all reasons)</dt><dd id="stackDrop">—</dd>
 <dt>Driver and TX queue drops</dt><dd id="wireDrop">—</dd></dl></section>
+<section class="plot"><div><h2>HTTP errors</h2><small>Since web service start</small></div><dl>
+<dt>Client errors (4xx)</dt><dd id="httpErrors-client">&mdash;</dd>
+<dt>Of which 404</dt><dd id="httpErrors-s404">&mdash;</dd>
+<dt>Server errors (5xx)</dt><dd id="httpErrors-server">&mdash;</dd>
+<dt>Of which 500</dt><dd id="httpErrors-s500">&mdash;</dd>
+<dt>Of which 503</dt><dd id="httpErrors-s503">&mdash;</dd>
+</dl></section>
+<section class="plot"><div><h2>Packets without a receiver</h2><small>Since web service start</small></div><dl>
+<dt>Unmatched TCP</dt><dd id="unmatched-tcp">&mdash;</dd>
+<dt>Listen backlog full</dt><dd id="unmatched-backlog">&mdash;</dd>
+<dt>TCP allocation refused</dt><dd id="unmatched-charge">&mdash;</dd>
+<dt>Unbound UDP</dt><dd id="unmatched-udp">&mdash;</dd>
+<dt>Ignored or unmatched ICMP</dt><dd id="unmatched-icmp">&mdash;</dd>
+<dt>Other IP protocols</dt><dd id="unmatched-protocol">&mdash;</dd>
+</dl></section>
+<section class="plot"><div><h2>Other stack counters</h2><small>Since web service start</small></div><dl>
+<dt>Malformed packets</dt><dd id="drops-malformed">&mdash;</dd>
+<dt>Addressed elsewhere</dt><dd id="drops-notOurs">&mdash;</dd>
+</dl></section>
 <footer><span id="detail">Sampling every five seconds</span><button type="button" id="toggle">Pause</button></footer>
 </main></body></html>

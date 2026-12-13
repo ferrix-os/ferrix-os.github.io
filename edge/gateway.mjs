@@ -67,6 +67,18 @@ function verify(bytes,key,nonce) {
       throw Error('Inconsistent counters');
     result.quotaRefusals=counters(data.quotaRefusals,['memory','objects','tasks','kernel','tables']);
     result.drops=counters(data.drops,['noSocket','malformed','notOurs','driverQueue','txQueue']);
+    if ('httpErrors' in data) {
+      const h=counters(data.httpErrors,['client','server','s404','s500','s503']);
+      if(h.client+h.server!==result.failure || h.s404>h.client || h.s500+h.s503>h.server)
+        throw Error('Inconsistent status counts');
+      result.httpErrors=h;
+    }
+    if ('unmatched' in data) {
+      const u=counters(data.unmatched,['tcp','backlog','charge','udp','icmp','protocol']);
+      if(Object.values(u).reduce((sum,n)=>sum+n,0)!==result.drops.noSocket)
+        throw Error('Inconsistent packet counts');
+      result.unmatched=u;
+    }
     result.services={};
     for(const name of ['net','web','signer']){
       const s=counters(data.services?.[name],['uptimeMs','cpuNs','rssKiB','peakKiB','restarts']);

@@ -36,6 +36,21 @@ function detail(m) {
     }
   }
   show('high',mib(m.peakKiB));
+  const metric=(id,n)=>{if(el(id)) show(id,Number.isSafeInteger(n)?num(n):'\u2014');};
+  if(el('scope')) show('scope',m.unmatched?'Refusals since service launch, excluding boot checks':'Refusals since kernel boot');
+  metric('httpErrors-client',m.httpErrors?.client);
+  metric('httpErrors-s404',m.httpErrors?.s404);
+  metric('httpErrors-server',m.httpErrors?.server);
+  metric('httpErrors-s500',m.httpErrors?.s500);
+  metric('httpErrors-s503',m.httpErrors?.s503);
+  metric('unmatched-tcp',m.unmatched?.tcp);
+  metric('unmatched-backlog',m.unmatched?.backlog);
+  metric('unmatched-charge',m.unmatched?.charge);
+  metric('unmatched-udp',m.unmatched?.udp);
+  metric('unmatched-icmp',m.unmatched?.icmp);
+  metric('unmatched-protocol',m.unmatched?.protocol);
+  metric('drops-malformed',m.drops?.malformed);
+  metric('drops-notOurs',m.drops?.notOurs);
   show('framesLost',num(m.programFrameRefusals));
   show('charges',num(Object.values(m.quotaRefusals).reduce((a,b)=>a+b,0)));
   show('stackDrop',num(m.drops.noSocket+m.drops.notOurs+m.drops.malformed));
