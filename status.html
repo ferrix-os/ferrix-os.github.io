@@ -46,11 +46,12 @@
 </section>
 <section class="plot"><div><h2>Native services</h2><small>Since kernel boot</small></div>
 <div class="scroll"><table><thead><tr><th>Service</th><th>Uptime</th><th>CPU time</th><th>RSS</th><th>Peak RSS</th><th>Restarts</th></tr></thead><tbody id="services"></tbody></table></div>
-<small>Memory peaks sampled every 100 ms. Web restarts retain the network driver, signer and Lode receiver. Log loss counts reset with web.</small>
+<small>Memory peaks sampled every 100 ms. Web restarts retain the network driver and signer. Lode gets a fresh connection. Log loss counts reset with web.</small>
 </section>
 <section class="plot"><h2>Resource pressure</h2><small id="scope">Refusals since kernel boot</small><dl>
 <dt>Peak managed RAM in use</dt><dd id="high">—</dd><dt>Program frame refusals</dt><dd id="framesLost">—</dd>
 <dt>Job quota refusals</dt><dd id="charges">—</dd><dt>Stack discards (all reasons)</dt><dd id="stackDrop">—</dd>
+<dt>Log channel resets since boot</dt><dd id="logResets">&mdash;</dd>
 <dt>Log records dropped by web</dt><dd id="logDropped">&mdash;</dd>
 <dt>Driver and TX queue drops</dt><dd id="wireDrop">—</dd></dl></section>
 <section class="plot"><div><h2>HTTP errors</h2><small>Since web service start</small></div><dl>

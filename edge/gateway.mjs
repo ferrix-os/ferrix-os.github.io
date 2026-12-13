@@ -79,6 +79,7 @@ function verify(bytes,key,nonce) {
         throw Error('Inconsistent packet counts');
       result.unmatched=u;
     }
+    if('logResets' in data) Object.assign(result,counters(data,['logResets']));
     if('logDropped' in data) Object.assign(result,counters(data,['logDropped']));
     result.services={};
     for(const name of ['net','web','signer','lode']){
