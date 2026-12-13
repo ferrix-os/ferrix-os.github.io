@@ -80,6 +80,7 @@ function verify(bytes,key,nonce) {
       result.unmatched=u;
     }
     if('logResets' in data) Object.assign(result,counters(data,['logResets']));
+    if('serialDrops' in data) Object.assign(result,counters(data,['serialDrops']));
     if('logDropped' in data) Object.assign(result,counters(data,['logDropped']));
     result.services={};
     for(const name of ['net','web','signer','lode']){

@@ -29,7 +29,7 @@ const origin=await start(createServer((req,res)=>{
     let j='{"uptime":20,"sampled":19,"managedKiB":500000,"freeKiB":480000,"cpuBp":350,"switches":5,"rx":6,"tx":8,"rxFrames":1,"txFrames":2,"open":1,"refused":0,"replies":7,"quicRx":1,"quicTx":1,"h3Replies":1}';
     if(mode==='extended'||mode==='invalid'){
       const service={uptimeMs:19000,cpuNs:10456,rssKiB:30,peakKiB:mode==='invalid'?29:31,restarts:0,private:123};
-      j=JSON.stringify({...JSON.parse(j),kernelMs:20000,peakKiB:20000,success:6,failure:1,programFrameRefusals:0,
+      j=JSON.stringify({...JSON.parse(j),serialDrops:3,kernelMs:20000,peakKiB:20000,success:6,failure:1,programFrameRefusals:0,
         quotaRefusals:{memory:1,objects:0,tasks:0,kernel:0,tables:0},
         drops:{noSocket:0,malformed:0,notOurs:0,driverQueue:0,txQueue:0},
         services:{net:service,web:service,signer:service}});
@@ -68,6 +68,7 @@ try {
     assert.equal(code,['extended','ok'].includes(mode)?200:503);
     if(mode==='extended'){
       const service=JSON.parse(data).services.web;
+      assert.equal(JSON.parse(data).serialDrops,3);
       assert.equal(service.peakKiB,31);
       assert.equal(service.private,undefined);
     }

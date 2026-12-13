@@ -40,6 +40,7 @@ function detail(m) {
   const metric=(id,n)=>{if(el(id)) show(id,Number.isSafeInteger(n)?num(n):'\u2014');};
   if(el('scope')) show('scope',m.unmatched?'Refusals since service launch, excluding boot checks':'Refusals since kernel boot');
   metric('logResets',m.logResets);
+  metric('serialDrops',m.serialDrops);
   metric('logDropped',m.logDropped);
   metric('httpErrors-client',m.httpErrors?.client);
   metric('httpErrors-s404',m.httpErrors?.s404);
