@@ -28,7 +28,8 @@ function detail(m) {
     show(id,dt>0 && m[key]>=previous[key] ? ((m[key]-previous[key])/dt).toFixed(2) : '—');
   }
   previous=m;
-  for(const name of ['net','web','signer']){
+  for(const name of ['net','web','signer','lode']){
+    if(name==='lode' && !m.services?.lode) continue;
     const s=m.services[name];
     const row=box.insertRow();
     for(const text of [name,(s.uptimeMs/1000).toFixed(1)+' s',(s.cpuNs/1e9).toFixed(3)+' s',num(s.rssKiB)+' KiB',num(s.peakKiB)+' KiB',num(s.restarts)]){
@@ -38,6 +39,7 @@ function detail(m) {
   show('high',mib(m.peakKiB));
   const metric=(id,n)=>{if(el(id)) show(id,Number.isSafeInteger(n)?num(n):'\u2014');};
   if(el('scope')) show('scope',m.unmatched?'Refusals since service launch, excluding boot checks':'Refusals since kernel boot');
+  metric('logDropped',m.logDropped);
   metric('httpErrors-client',m.httpErrors?.client);
   metric('httpErrors-s404',m.httpErrors?.s404);
   metric('httpErrors-server',m.httpErrors?.server);

@@ -79,8 +79,10 @@ function verify(bytes,key,nonce) {
         throw Error('Inconsistent packet counts');
       result.unmatched=u;
     }
+    if('logDropped' in data) Object.assign(result,counters(data,['logDropped']));
     result.services={};
-    for(const name of ['net','web','signer']){
+    for(const name of ['net','web','signer','lode']){
+    if(name==='lode' && !data.services?.lode) continue;
       const s=counters(data.services?.[name],['uptimeMs','cpuNs','rssKiB','peakKiB','restarts']);
       if(s.uptimeMs>result.kernelMs || s.rssKiB>s.peakKiB) throw Error('Invalid service counters');
       result.services[name]=s;
