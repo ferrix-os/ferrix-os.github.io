@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live host · Ferrix</title>
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/status.css">
+<script defer src="/status.js"></script>
+</head>
+<body>
+<header><div class="shell"><a href="https://ferrix-os.org/" class="brand"><img src="/assets/logo-mark.svg" width="32" height="28" alt=""> Ferrix</a><a href="https://ferrix-os.org/">← Project home</a></div></header>
+<main class="shell">
+<div class="intro"><div><div class="label">FRANKFURT &nbsp; / &nbsp; FRA1</div><h1>Live host</h1></div>
+<span id="state" role="status">Connecting</span></div>
+<p class="summary">Ferrgate on Ferrix &nbsp;·&nbsp; 1 vCPU &nbsp;·&nbsp; 512 MiB &nbsp;·&nbsp; VirtIO &nbsp;·&nbsp; Linux ABI off</p>
+<noscript>Enable JavaScript to read the live counters.</noscript>
+<section class="cards" aria-label="Current measurements">
+<article><h2>Guest uptime</h2><strong id="up">—</strong><small>Since kernel boot</small></article>
+<article><h2>Latency</h2><strong id="lat">—</strong><small>Browser round trip</small></article>
+<article><h2>CPU busy</h2><strong id="cpu">—</strong><small>Scheduler · last interval</small></article>
+<article><h2>RAM in use</h2><strong id="mem">—</strong><small id="managed">Managed memory</small></article>
+</section>
+<section class="plot">
+<div><h2>Response time</h2><small id="period">Waiting for samples</small></div>
+<svg viewBox="0 0 720 112" preserveAspectRatio="none" role="img" aria-label="Latency of the latest successful requests in milliseconds">
+<defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#ff7a2b" stop-opacity=".36"/><stop offset="1" stop-color="#ff7a2b" stop-opacity="0"/></linearGradient></defs>
+<path d="M0 10H720M0 55H720M0 100H720" stroke="#30363e" stroke-dasharray="4 5"/>
+<path id="area" fill="url(#fade)"/><path id="line" stroke="#ff873f" fill="none" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+<circle id="point" r="4" fill="#ffb547" visibility="hidden"/></svg>
+<div><small id="peak">—</small><small>Now</small></div>
+</section>
+<div class="tables">
+<section><h2>Network</h2><dl>
+<dt>Received</dt><dd id="rx">—</dd><dt>Sent</dt><dd id="tx">—</dd>
+<dt>Frames in / out</dt><dd id="frames">—</dd><dt>QUIC datagrams in / out</dt><dd id="quic">—</dd><dt>Open TCP connections</dt><dd id="open">—</dd></dl></section>
+<section><h2>Activity</h2><dl>
+<dt>HTTP replies prepared</dt><dd id="replies">—</dd><dt>HTTP/3 replies</dt><dd id="h3">—</dd><dt>Connections refused</dt><dd id="refused">—</dd>
+<dt>Context switches</dt><dd id="switches">—</dd><dt>RAM free</dt><dd id="free">—</dd></dl></section>
+</div>
+<section class="plot">
+<div><h2>HTTP replies per second</h2><small>Since previous sample</small></div>
+<dl><dt>All replies</dt><dd id="rate">—</dd><dt>Successful and redirects · 2xx–3xx</dt><dd id="okRate">—</dd>
+<dt>Errors · 4xx–5xx</dt><dd id="errorRate">—</dd></dl>
+</section>
+<section class="plot"><div><h2>Native services</h2><small>Since kernel boot</small></div>
+<div class="scroll"><table><thead><tr><th>Service</th><th>Uptime</th><th>CPU time</th><th>RSS</th><th>Peak RSS</th><th>Restarts</th></tr></thead><tbody id="services"></tbody></table></div>
+<small>Memory peaks sampled every 100 ms. Web restarts retain the network driver and signer.</small>
+</section>
+<section class="plot"><h2>Resource pressure</h2><dl>
+<dt>Peak managed RAM in use</dt><dd id="high">—</dd><dt>Program frame refusals</dt><dd id="framesLost">—</dd>
+<dt>Job quota refusals</dt><dd id="charges">—</dd><dt>Stack drops</dt><dd id="stackDrop">—</dd>
+<dt>Driver and TX queue drops</dt><dd id="wireDrop">—</dd></dl></section>
+<footer><span id="detail">Sampling every five seconds</span><button type="button" id="toggle">Pause</button></footer>
+</main></body></html>

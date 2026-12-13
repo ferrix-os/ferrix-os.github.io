@@ -194,3 +194,7 @@ h3 { font-size: 19px; letter-spacing: -.01em; margin: 0 0 8px; }
   html { scroll-behavior: auto; }
   .btn { transition: none; }
 }
+
+.live-link {color:var(--rust);font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none}
+@media (min-width:641px) and (max-width:930px){.nav nav{display:none}.live-link{margin-left:auto}}
+@media (max-width:480px){.nav-in{gap:8px}.nav-in .btn{font-size:12px;padding:7px}.live-link{font-size:13px}}

@@ -7,7 +7,7 @@ brand="$here/../brand"
 out=${1:-"$here/../../_site"}
 rm -rf "$out"
 mkdir -p "$out/assets"
-cp "$here"/*.html "$here"/*.css "$here"/robots.txt "$here"/sitemap.xml "$here"/site.webmanifest "$out/"
+cp "$here"/*.html "$here"/*.css "$here"/status.js "$here"/robots.txt "$here"/sitemap.xml "$here"/site.webmanifest "$out/"
 cp "$brand"/logo-mark.svg "$brand"/logo-full.svg "$brand"/favicon.svg "$brand"/favicon-32.png "$brand"/apple-touch-icon.png \
    "$brand"/icon-512.png "$brand"/social-preview.png "$out/assets/"
 cp "$brand"/screenshots/*.png "$out/assets/"

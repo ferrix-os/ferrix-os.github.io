@@ -1,0 +1,8 @@
+# Use on an independent gateway only after DNS cutover.
+ferrix-os.org, live.ferrix-os.org {
+    tls {
+        protocols tls1.3
+        key_type p384
+    }
+    reverse_proxy 127.0.0.1:19881
+}
