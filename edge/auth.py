@@ -31,8 +31,8 @@ def main():
     expected = token + "." + (home / "account.txt").read_text().strip()
     if expected != os.environ["CERTBOT_VALIDATION"]:
         raise ValueError("Account mismatch")
-    key = (home / "metrics.key").read_bytes()
-    if len(key) != 32 or read(ticket(key, token, int(time.time())+600)) != b"ready":
+    key = (home / "acme.key").read_bytes()
+    if len(key) != 32 or not any(key) or read(ticket(key, token, int(time.time())+600)) != b"ready":
         raise RuntimeError("Proof registration failed")
     if read("/.well-known/acme-challenge/" + token) != expected.encode():
         raise RuntimeError("Proof not visible")

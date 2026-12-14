@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
-import {createHmac,randomBytes} from 'node:crypto';
+import {createHash,createHmac,randomBytes} from 'node:crypto';
 import {gateway,loadRelease} from './gateway.mjs';
 import {once} from 'node:events';
 
@@ -34,7 +34,7 @@ const origin=await start(createServer((req,res)=>{
         drops:{noSocket:0,malformed:0,notOurs:0,driverQueue:0,txQueue:0},
         services:{net:service,web:service,signer:service}});
     }
-    replay=createHmac('sha256',key).update('ferrix-stats-v1\n'+req.url.slice(8)+'\n'+j).digest('hex')+'\n'+j;
+    replay=createHmac('sha256',key).update('ferrix-stats-v2\n'+req.url.slice(8)+'\n').update(createHash('sha256').update(j).digest()).digest('hex')+'\n'+j;
     return res.end(replay);
   }
   res.end(files.get(req.url==='/project.html'?'/index.html':req.url));

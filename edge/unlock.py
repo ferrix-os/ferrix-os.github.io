@@ -13,9 +13,11 @@ def run():
     parser.add_argument('--local',action='store_true')
     parser.add_argument('--fingerprint')
     args=parser.parse_args()
-    secret=(BASE/'metrics.key').read_bytes()
-    if len(secret)!=32: raise ValueError('bad attestation key')
-    def mac(data):
+    boot=(BASE/'boot.key').read_bytes()
+    activate=(BASE/'activate.key').read_bytes()
+    if len(boot)!=32 or len(activate)!=32 or boot==activate or bytes(32) in (boot,activate):
+        raise ValueError('invalid provisioning keys')
+    def mac(secret,data):
         return hmac.new(secret,data.encode('ascii'),hashlib.sha256).hexdigest()
     def get(path):
         c=http.client.HTTPConnection('127.0.0.1' if args.local else HOST,18088 if args.local else 80,timeout=8)
@@ -27,7 +29,7 @@ def run():
         finally: c.close()
     n=secrets.token_hex(16)
     proof,pk=get('/boot/'+n).split('\n')
-    if not re.fullmatch('[a-f0-9]{64}',pk) or not hmac.compare_digest(proof,mac('ferrix-boot-v1\n'+n+'\n'+pk)):
+    if not re.fullmatch('[a-f0-9]{64}',pk) or not hmac.compare_digest(proof,mac(boot,'ferrix-boot-v1\n'+n+'\n'+pk)):
         raise ValueError('Bad boot authentication')
     public=bytes.fromhex(pk)
     fp=hashlib.sha256(public).hexdigest()[:32]
@@ -43,7 +45,7 @@ def run():
     suite=hpke.Suite(hpke.KEM.X25519,hpke.KDF.HKDF_SHA256,hpke.AEAD.CHACHA20_POLY1305)
     packet=suite.encrypt(key.private_numbers().private_value.to_bytes(48,'big'),
         x25519.X25519PublicKey.from_public_bytes(public),b'live.ferrix-os.org/tls/v1').hex()
-    proof=mac('ferrix-activate-v1\n'+pk+'\n'+packet)
+    proof=mac(activate,'ferrix-activate-v1\n'+pk+'\n'+packet)
     if get('/activate/'+packet+'/'+proof)!='accepted': raise RuntimeError('Key refused')
     print('Encrypted transfer accepted. Verify TLS independently.')
 if __name__=='__main__': run()

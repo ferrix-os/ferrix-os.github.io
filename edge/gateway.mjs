@@ -3,7 +3,7 @@
 import { createServer } from 'node:http';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, extname } from 'node:path';
-import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 
 const live = 'live.ferrix-os.org';
@@ -49,8 +49,8 @@ async function bounded(url, limit, ms) {
 }
 
 function verify(bytes,key,nonce) {
-  const mac=createHmac('sha256',key).update('ferrix-stats-v1\n'+nonce+'\n')
-    .update(bytes.subarray(65)).digest('hex');
+  const mac=createHmac('sha256',key).update('ferrix-stats-v2\n'+nonce+'\n')
+    .update(createHash('sha256').update(bytes.subarray(65)).digest()).digest('hex');
   if (bytes[64]!==10 || !timingSafeEqual(Buffer.from(mac), bytes.subarray(0,64))) throw Error('Bad MAC');
   const data=JSON.parse(bytes.subarray(65).toString());
   if (!fields.every(k=>Number.isSafeInteger(data[k]) && data[k]>=0) ||
