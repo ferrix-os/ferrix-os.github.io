@@ -115,9 +115,9 @@
         <a class="btn btn-ghost" href="https://github.com/ferrix-os/ferrix">View the source</a>
         <a class="btn btn-ghost" href="#built">How the agents work &rarr;</a>
       </div>
-      <p class="arches">x86-64 &middot; AArch64 &middot; ARMv7-A &middot; MIT licensed &middot; experimental</p>
-      <p class="arches">Latest: <a href="https://github.com/ferrix-os/ferrix/releases/tag/v0.3.0">v0.3.0</a>, 8 November 2026:
-        hardware errors logged and survived, one program suspended in RAM, the first microkernel build.</p>
+      <p class="arches">x86-64 &middot; AArch64 &middot; ARMv7-A &middot; RV64 in QEMU &middot; MIT licensed &middot; experimental</p>
+      <p class="arches">Latest: <a href="https://github.com/ferrix-os/ferrix/releases/tag/v0.3.1">v0.3.1</a>, 25 November 2026:
+        memory under pressure survived, a hung service restarted instead of the machine, cheaper calls for games.</p>
     </div>
     <figure class="hero-shot">
       <img src="assets/hero-n150.png" width="1920" height="1080"
@@ -129,8 +129,8 @@
 
 <section class="stats" aria-label="Ferrix in numbers">
   <div class="wrap stats-in">
-    <div><b>4,200+</b><span>commits on <code>main</code> since 11 September 2026</span></div>
-    <div><b>1.2M+</b><span>lines of Rust in the main repository</span></div>
+    <div><b>4,800+</b><span>commits on <code>main</code> since 11 September 2026</span></div>
+    <div><b>1.3M+</b><span>lines of Rust in the main repository</span></div>
     <div><b>3</b><span>architectures booted on every landing that changes the image</span></div>
     <div><b>1</b><span>person deciding what the fleet builds</span></div>
   </div>
@@ -175,6 +175,12 @@
       <li><time datetime="2026-10-30">Oct 30</time> A log of hardware errors, a RAM scrubber and core quarantine</li>
       <li><time datetime="2026-11-05">Nov 5</time> The first microkernel build: Linux's system calls in a process of their own, on AArch64</li>
       <li><time datetime="2026-11-08">Nov 8</time> <b>v0.3.0: surviving bad hardware, and one program suspended in RAM</b></li>
+      <li><time datetime="2026-11-25">Nov 25</time> v0.3.1: memory under pressure, and a hung service restarted</li>
+      <li><time datetime="2026-11-26">Nov 26</time> The <code>max</code> microkernel build boots on AArch64</li>
+      <li><time datetime="2026-12-09">Dec 9</time> <code>max</code> on x86-64, as a development build</li>
+      <li><time datetime="2026-12-11">Dec 11</time> Native services: Ferrix's own programs on the microkernel, no Linux layer</li>
+      <li><time datetime="2026-12-13">Dec 13</time> A web server on a kernel built without the Linux layer, on a cloud VM</li>
+      <li><time datetime="2026-12-20">Dec 20</time> <b>The <code>max</code> build boots on RISC-V (RV64) in QEMU</b></li>
     </ol>
   </div>
 </section>
@@ -193,16 +199,20 @@
   </div>
 </section>
 
-<section class="section" aria-label="New in v0.3.0">
+<section class="section" aria-label="New in v0.3">
   <div class="wrap">
-    <h2>New in v0.3.0</h2>
+    <h2>New in v0.3</h2>
     <p class="sub">Ferrix reads the processor's error banks and survives memory that fails, and the compositor can
       freeze one program in RAM and thaw it where it stopped. Both pictures are the v0.3.0 live ISO in QEMU.</p>
     <div class="gallery two">
       <figure><img src="assets/suspend.png" width="1920" height="1080" loading="lazy" alt="A program suspended with SUPER+Z: its window, a clock stopped at 23:52:12, at half opacity over ferrofetch, while a terminal reads its cgroup as frozen"><figcaption>SUPER+Z froze the clock's terminal: half opacity, <code>frozen 1</code>, and <code>date</code> 36 seconds later.</figcaption></figure>
       <figure><img src="assets/machine-check.png" width="1920" height="1080" loading="lazy" alt="A terminal showing uname as Ferrix 0.3.0 and /proc/ferrix-mce counting one corrected error on cpu2"><figcaption>A corrected memory error injected through QEMU's monitor, logged and counted.</figcaption></figure>
     </div>
-    <p class="note"><a href="https://github.com/ferrix-os/ferrix/releases/tag/v0.3.0">Read the v0.3.0 release notes &rarr;</a></p>
+    <p class="sub">v0.3.1 (25 November) keeps free memory above a mark and survives a kernel heap that runs short,
+      restarts a hung service through the watchdog instead of resetting the machine, and makes the calls a game
+      makes all day cheaper. Its live ISO and installer work as v0.3.0's do.</p>
+    <p class="note"><a href="https://github.com/ferrix-os/ferrix/releases/tag/v0.3.0">Read the v0.3.0 release notes &rarr;</a>
+      &middot; <a href="https://github.com/ferrix-os/ferrix/releases/tag/v0.3.1">v0.3.1 &rarr;</a></p>
   </div>
 </section>
 
@@ -316,10 +326,12 @@
       </article>
       <article class="card">
         <h3>On the way to a microkernel</h3>
-        <p>In the <code>fast</code> build, Linux's system calls, btrfs and the network switch run as processes,
-          <code>linuxd</code>, <code>btrfsd</code> and <code>netd</code>, and the kernel keeps only address spaces,
-          memory, channels and scheduling. It runs Linux programs on AArch64 in QEMU; the live ISO keeps the Linux layer
-          in the kernel, and nothing of it is claimed yet.</p>
+        <p>In the <code>fast</code> and <code>max</code> builds, Linux's system calls, btrfs and the network switch run
+          as processes, <code>linuxd</code>, <code>btrfsd</code> and <code>netd</code>, and the kernel keeps only address
+          spaces, memory, channels and scheduling. <code>max</code> boots on AArch64, on RV64 in QEMU and, as a development
+          build, on x86-64. Ferrix's own services run on it without the Linux layer, and a kernel built with no Linux
+          layer at all serves web pages on a cloud VM. The live ISO keeps the Linux layer in the kernel, and nothing of
+          the microkernel is claimed yet.</p>
       </article>
     </div>
     <p class="note">What this page says about the N150 comes from runs on that one machine, not from a gate.
@@ -380,11 +392,11 @@ cargo xtask check</pre>
   <div class="wrap">
     <h2>Where it's going</h2>
     <div class="road">
-      <div><h3 class="done">Done</h3><p>The boot test covers three architectures. <code>rustc</code> compiles and runs programs on Ferrix, and Ferrix builds its own image. Chrome browses with sound, Steam runs through yserver, and Proton runs Windows programs. Containers with namespaces, cgroup limits and seccomp. Ferrix boots on an Intel N150 with its own drivers, Intel GPU included. A live ISO with Yoru and a graphical installer.</p></div>
-      <div><h3 class="doing">In progress</h3><p>A faster, smoother Endfield on the N150, where the GPU is now the limit. The rest of Yoru. The GPU driver split into a keeper and a worker. The microkernel: the <code>fast</code> build on x86-64, then the <code>max</code> build, with the kernel under its size budget. The desktop composited on NVIDIA's card by default. Signed system images.</p></div>
+      <div><h3 class="done">Done</h3><p>The boot test covers three architectures, and RV64 boots in QEMU. <code>rustc</code> compiles and runs programs on Ferrix, and Ferrix builds its own image. Chrome browses with sound, Steam runs through yserver, and Proton runs Windows programs. Containers with namespaces, cgroup limits and seccomp. Ferrix boots on an Intel N150 with its own drivers, Intel GPU included. A live ISO with Yoru and a graphical installer. The microkernel's <code>max</code> build on AArch64 and RV64, with Ferrix's own services beside the Linux layer.</p></div>
+      <div><h3 class="doing">In progress</h3><p>A faster, smoother Endfield on the N150, where the GPU is now the limit. The rest of Yoru. The GPU driver split into a keeper and a worker. The microkernel: <code>max</code> on x86-64 beyond a development build, more of Ferrix's own services without the Linux layer, and the kernel under its size budget. RV64 on an FPGA board. The desktop composited on NVIDIA's card by default. Signed system images.</p></div>
       <div><h3>Further out</h3><p>Installing on a PC from a USB stick, Secure Boot, real-time domains, certification evidence an outside assessor could read, and Ferrix on more real machines.</p></div>
     </div>
-    <p class="note">As of 8 November 2026.</p>
+    <p class="note">As of 21 December 2026.</p>
     <p class="note"><a href="https://github.com/ferrix-os/ferrix/blob/main/docs/roadmap/where-it-stands.md">Read where it stands &rarr;</a></p>
   </div>
 </section>
