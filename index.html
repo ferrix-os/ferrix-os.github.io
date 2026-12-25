@@ -32,6 +32,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="lightbox.js" defer></script>
 
 <script type="application/ld+json">
 {
@@ -159,35 +160,38 @@
         are written down, and the <a href="https://github.com/ferrix-os/ferrix/blob/main/docs/BACKLOG.md">backlog</a>
         tracks what is broken.</p>
     </div>
-    <ol class="timeline" aria-label="Milestones">
-      <li><time datetime="2026-09-11">Sep 11</time> First commit: boot, memory, traps</li>
-      <li><time datetime="2026-09-14">Sep 14</time> A ring-3 disk driver behind an IOMMU, and btrfs</li>
-      <li><time datetime="2026-09-22">Sep 22</time> <b><code>rustc</code> compiles and runs a program</b></li>
-      <li><time datetime="2026-09-23">Sep 23</time> <b>Ferrix builds its own image</b></li>
-      <li><time datetime="2026-09-26">Sep 26</time> Chrome plays video with sound on the desktop</li>
-      <li><time datetime="2026-09-30">Sep 30</time> Claude Code runs a session on Ferrix</li>
-      <li><time datetime="2026-10-03">Oct 3</time> NVIDIA's driver on an RTX 3060; Ferrix builds its own image on a Pixel 7</li>
-      <li><time datetime="2026-10-10">Oct 10</time> Wine's notepad draws a window on hyprix</li>
-      <li><time datetime="2026-10-15">Oct 15</time> Ferrix boots on an Intel N150 mini PC</li>
-      <li><time datetime="2026-10-21">Oct 21</time> v0.1.1: the desktop as a zip that plain QEMU boots</li>
-      <li><time datetime="2026-10-23">Oct 23</time> <b>Arknights: Endfield from Steam, on Ferrix's own Intel GPU driver</b></li>
-      <li><time datetime="2026-10-25">Oct 25</time> Yoru, Ferrix's own desktop design, on hyprix</li>
-      <li><time datetime="2026-10-29">Oct 29</time> <b>v0.2.0: the first live ISO, with a graphical installer</b></li>
-      <li><time datetime="2026-10-30">Oct 30</time> A log of hardware errors, a RAM scrubber and core quarantine</li>
-      <li><time datetime="2026-11-05">Nov 5</time> The first microkernel build: Linux's system calls in a process of their own, on AArch64</li>
-      <li><time datetime="2026-11-08">Nov 8</time> <b>v0.3.0: surviving bad hardware, and one program suspended in RAM</b></li>
-      <li><time datetime="2026-11-25">Nov 25</time> v0.3.1: memory under pressure, and a hung service restarted</li>
-      <li><time datetime="2026-11-26">Nov 26</time> The <code>max</code> microkernel build boots on AArch64</li>
-      <li><time datetime="2026-12-09">Dec 9</time> <code>max</code> on x86-64, as a development build</li>
-      <li><time datetime="2026-12-11">Dec 11</time> Native services: Ferrix's own programs on the microkernel, no Linux layer</li>
-      <li><time datetime="2026-12-13">Dec 13</time> A web server on a kernel built without the Linux layer, on a cloud VM</li>
-      <li><time datetime="2026-12-20">Dec 20</time> <b>The <code>max</code> build boots on RISC-V (RV64) in QEMU</b></li>
-      <li><time datetime="2026-12-23">Dec 23</time> The system starts from its root disk, not from memory</li>
-      <li><time datetime="2026-12-24">Dec 24</time> <b>First RISC-V hardware: a soft core on an FPGA board serves a web page</b></li>
-      <li><time datetime="2026-12-24">Dec 24</time> A cut-down <code>max</code> image, built with one command, starts in 16 MiB</li>
-      <li><time datetime="2026-12-25">Dec 25</time> <code>pkg</code> installs by name, restarts what it replaced and rolls back</li>
+    <!-- newest first: the first entry stays pinned while the rest scrolls -->
+    <div class="timeline-box" role="region" aria-label="Milestones, newest first" tabindex="0">
+    <ol class="timeline" reversed>
       <li><time datetime="2026-12-25">Dec 25</time> MIPS32 and MIPS64 join the tree, at the lowest level of support</li>
+      <li><time datetime="2026-12-25">Dec 25</time> <code>pkg</code> installs by name, restarts what it replaced and rolls back</li>
+      <li><time datetime="2026-12-24">Dec 24</time> A cut-down <code>max</code> image, built with one command, starts in 16 MiB</li>
+      <li><time datetime="2026-12-24">Dec 24</time> <b>First RISC-V hardware: a soft core on an FPGA board serves a web page</b></li>
+      <li><time datetime="2026-12-23">Dec 23</time> The system starts from its root disk, not from memory</li>
+      <li><time datetime="2026-12-20">Dec 20</time> <b>The <code>max</code> build boots on RISC-V (RV64) in QEMU</b></li>
+      <li><time datetime="2026-12-13">Dec 13</time> A web server on a kernel built without the Linux layer, on a cloud VM</li>
+      <li><time datetime="2026-12-11">Dec 11</time> Native services: Ferrix's own programs on the microkernel, no Linux layer</li>
+      <li><time datetime="2026-12-09">Dec 9</time> <code>max</code> on x86-64, as a development build</li>
+      <li><time datetime="2026-11-26">Nov 26</time> The <code>max</code> microkernel build boots on AArch64</li>
+      <li><time datetime="2026-11-25">Nov 25</time> v0.3.1: memory under pressure, and a hung service restarted</li>
+      <li><time datetime="2026-11-08">Nov 8</time> <b>v0.3.0: surviving bad hardware, and one program suspended in RAM</b></li>
+      <li><time datetime="2026-11-05">Nov 5</time> The first microkernel build: Linux's system calls in a process of their own, on AArch64</li>
+      <li><time datetime="2026-10-30">Oct 30</time> A log of hardware errors, a RAM scrubber and core quarantine</li>
+      <li><time datetime="2026-10-29">Oct 29</time> <b>v0.2.0: the first live ISO, with a graphical installer</b></li>
+      <li><time datetime="2026-10-25">Oct 25</time> Yoru, Ferrix's own desktop design, on hyprix</li>
+      <li><time datetime="2026-10-23">Oct 23</time> <b>Arknights: Endfield from Steam, on Ferrix's own Intel GPU driver</b></li>
+      <li><time datetime="2026-10-21">Oct 21</time> v0.1.1: the desktop as a zip that plain QEMU boots</li>
+      <li><time datetime="2026-10-15">Oct 15</time> Ferrix boots on an Intel N150 mini PC</li>
+      <li><time datetime="2026-10-10">Oct 10</time> Wine's notepad draws a window on hyprix</li>
+      <li><time datetime="2026-10-03">Oct 3</time> NVIDIA's driver on an RTX 3060; Ferrix builds its own image on a Pixel 7</li>
+      <li><time datetime="2026-09-30">Sep 30</time> Claude Code runs a session on Ferrix</li>
+      <li><time datetime="2026-09-26">Sep 26</time> Chrome plays video with sound on the desktop</li>
+      <li><time datetime="2026-09-23">Sep 23</time> <b>Ferrix builds its own image</b></li>
+      <li><time datetime="2026-09-22">Sep 22</time> <b><code>rustc</code> compiles and runs a program</b></li>
+      <li><time datetime="2026-09-14">Sep 14</time> A ring-3 disk driver behind an IOMMU, and btrfs</li>
+      <li><time datetime="2026-09-11">Sep 11</time> First commit: boot, memory, traps</li>
     </ol>
+    </div>
   </div>
 </section>
 
@@ -271,11 +275,6 @@
     <h2>From Rust kernel to desktop</h2>
     <div class="grid">
       <article class="card">
-        <h3>The kernel</h3>
-        <p>UEFI hands off to a Rust kernel without bootstrap assembly. It runs preemptive tasks on multiple
-          processors, uses an EEVDF scheduler and checks that memory is never both writable and executable.</p>
-      </article>
-      <article class="card">
         <h3>Linux programs, unchanged</h3>
         <p>Ferrix implements the Linux system-call ABI used by threads, signals, <code>fork</code>,
           <code>execve</code> and more, 32-bit x86 programs included. Wine and Proton run Windows programs on it.</p>
@@ -298,54 +297,15 @@
           drivers, and runs Arknights: Endfield from Steam on them. Ferrix has also booted on a Pixel 7's eight cores
           and an STM32MP157D-DK1 board.</p>
       </article>
-      <article class="card">
-        <h3>RISC-V and MIPS</h3>
-        <p>On 64-bit RISC-V, Linux programs run in QEMU. On a Tang Mega 138K board, a 50&nbsp;MHz soft core in the FPGA
-          runs Ferrix's web server without the Linux layer. MIPS32 and MIPS64 boot in QEMU, but no gate builds them and
-          they run no programs yet. <a href="https://github.com/ferrix-os/ferrix/blob/develop/src/kernel/core/arch/README.md">A table</a>
-          says how well each architecture is supported.</p>
-      </article>
-      <article class="card">
-        <h3>Containers</h3>
-        <p>pid, user, mount, network, UTS, IPC, time and cgroup namespaces, cgroup v2 limits and seccomp filters. A test
-          runs an unprivileged container under a memory limit on all three architectures.</p>
-      </article>
-      <article class="card">
-        <h3>A userland of its own</h3>
-        <p><b>ferrousli</b> is Ferrix's C library, written in Rust. The <b>zinc</b> shell runs oh-my-zsh, and
-          behaves as <code>sh</code> when started as <code>sh</code>. <b>yserver</b> is its X server in Rust, and
-          <b>tole</b> its UI framework, which Settings and the installer are written in.</p>
-      </article>
-      <article class="card">
-        <h3>When hardware fails</h3>
-        <p>On x86-64 Ferrix logs machine checks, on Intel and AMD, and a bad user page ends that program, not the
-          kernel; tests inject these errors under QEMU. A bad frame stays retired across a reboot, an unstable core is
-          taken out of service, and free memory is tested while the machine idles.</p>
-      </article>
-      <article class="card">
-        <h3>Logs that outlast a crash</h3>
-        <p><b>lode</b>, a log service in a sealed ring-3 job, collects programs' and drivers' lines and keeps a record
-          of each crash. Read on the next boot, the last boot's log ends with what the machine said before it stopped.</p>
-      </article>
-      <article class="card">
-        <h3>Updates with a way back</h3>
-        <p>A disk can carry two system slots, and a new system that does not come up falls back to the good one.
-          <code>cargo xtask test-ab-boot</code> runs that path.</p>
-      </article>
-      <article class="card">
-        <h3>Packages</h3>
-        <p><b>pkg</b> finds signed packages by name, fetches them over HTTPS and installs them with what they need, or
-          changes nothing. It keeps configuration files you edited, restarts the services it replaced, and
-          <code>pkg rollback</code> puts the last change back. For now it is in development images only, and no package
-          repository is published yet.</p>
-      </article>
-      <article class="card">
-        <h3>Developing on Ferrix</h3>
-        <p>The toolchain volume carries <code>cargo</code>, <code>clippy</code>, <code>rust-analyzer</code> and the
-          helix editor, and Ferrix builds its own image. Claude Code runs a full session on its desktop.</p>
-      </article>
-      <article class="card">
-        <h3>On the way to a microkernel</h3>
+    </div>
+    <h3 class="more-head">More inside</h3>
+    <div class="more">
+      <div>
+      <details><summary>The kernel</summary>
+        <p>UEFI hands off to a Rust kernel without bootstrap assembly. It runs preemptive tasks on multiple
+          processors, uses an EEVDF scheduler and checks that memory is never both writable and executable.</p>
+      </details>
+      <details><summary>On the way to a microkernel</summary>
         <p>In the <code>fast</code> and <code>max</code> builds, Linux's system calls, btrfs and the network switch run
           as processes, <code>linuxd</code>, <code>btrfsd</code> and <code>netd</code>, and the kernel keeps only address
           spaces, memory, channels and scheduling. <code>max</code> boots on AArch64, on RV64 in QEMU and, as a development
@@ -353,7 +313,48 @@
           layer: on a small cloud VM the <code>fast</code> build serves <a href="https://demo.ferrix-os.org/">a live
           page</a> with its own figures. The live ISO keeps the Linux layer in the kernel, and nothing of
           the microkernel is claimed yet.</p>
-      </article>
+      </details>
+      <details><summary>RISC-V and MIPS</summary>
+        <p>On 64-bit RISC-V, Linux programs run in QEMU. On a Tang Mega 138K board, a 50&nbsp;MHz soft core in the FPGA
+          runs Ferrix's web server without the Linux layer. MIPS32 and MIPS64 boot in QEMU, but no gate builds them and
+          they run no programs yet. <a href="https://github.com/ferrix-os/ferrix/blob/develop/src/kernel/core/arch/README.md">A table</a>
+          says how well each architecture is supported.</p>
+      </details>
+      <details><summary>When hardware fails</summary>
+        <p>On x86-64 Ferrix logs machine checks, on Intel and AMD, and a bad user page ends that program, not the
+          kernel; tests inject these errors under QEMU. A bad frame stays retired across a reboot, an unstable core is
+          taken out of service, and free memory is tested while the machine idles.</p>
+      </details>
+      <details><summary>Logs that outlast a crash</summary>
+        <p><b>lode</b>, a log service in a sealed ring-3 job, collects programs' and drivers' lines and keeps a record
+          of each crash. Read on the next boot, the last boot's log ends with what the machine said before it stopped.</p>
+      </details>
+      </div>
+      <div>
+      <details><summary>A userland of its own</summary>
+        <p><b>ferrousli</b> is Ferrix's C library, written in Rust. The <b>zinc</b> shell runs oh-my-zsh, and
+          behaves as <code>sh</code> when started as <code>sh</code>. <b>yserver</b> is its X server in Rust, and
+          <b>tole</b> its UI framework, which Settings and the installer are written in.</p>
+      </details>
+      <details><summary>Containers</summary>
+        <p>pid, user, mount, network, UTS, IPC, time and cgroup namespaces, cgroup v2 limits and seccomp filters. A test
+          runs an unprivileged container under a memory limit on all three architectures.</p>
+      </details>
+      <details><summary>Packages</summary>
+        <p><b>pkg</b> finds signed packages by name, fetches them over HTTPS and installs them with what they need, or
+          changes nothing. It keeps configuration files you edited, restarts the services it replaced, and
+          <code>pkg rollback</code> puts the last change back. For now it is in development images only, and no package
+          repository is published yet.</p>
+      </details>
+      <details><summary>Updates with a way back</summary>
+        <p>A disk can carry two system slots, and a new system that does not come up falls back to the good one.
+          <code>cargo xtask test-ab-boot</code> runs that path.</p>
+      </details>
+      <details><summary>Developing on Ferrix</summary>
+        <p>The toolchain volume carries <code>cargo</code>, <code>clippy</code>, <code>rust-analyzer</code> and the
+          helix editor, and Ferrix builds its own image. Claude Code runs a full session on its desktop.</p>
+      </details>
+      </div>
     </div>
     <p class="note">What this page says about the N150 comes from runs on that one machine, not from a gate.
       The <a href="https://github.com/ferrix-os/ferrix/blob/main/docs/INTEL-GPU.md">Intel GPU design</a> says how its
