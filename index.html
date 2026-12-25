@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ferrix: a Rust operating system written by Claude Code agents</title>
-<meta name="description" content="Ferrix is an experimental Rust operating system written by a fleet of Claude Code sessions, with a person deciding what they build. It runs tested Linux programs, Steam and a Windows game through Proton on its own kernel, and you can boot its desktop from a live ISO.">
+<meta name="description" content="Ferrix is a Rust operating system in beta, written by a fleet of Claude Code sessions, with a person deciding what they build. It runs tested Linux programs, Steam and a Windows game through Proton on its own kernel, and you can boot its desktop from a live ISO.">
 <link rel="canonical" href="https://ferrix-os.org/">
 <meta name="theme-color" content="#0d0f12" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f7f5f2" media="(prefers-color-scheme: light)">
@@ -40,7 +40,7 @@
     {
       "@type": "SoftwareSourceCode",
       "name": "Ferrix",
-      "description": "An experimental Rust operating system written by a fleet of Claude Code sessions, with a person deciding what they build. It runs tested Linux programs unchanged on its own kernel, and its drivers run as restartable processes.",
+      "description": "A Rust operating system in beta, written by a fleet of Claude Code sessions, with a person deciding what they build. It runs tested Linux programs unchanged on its own kernel, and its drivers run as restartable processes.",
       "codeRepository": "https://github.com/ferrix-os/ferrix",
       "programmingLanguage": "Rust",
       "license": "https://opensource.org/licenses/MIT",
@@ -52,7 +52,7 @@
       "@type": "SoftwareApplication",
       "name": "Ferrix",
       "applicationCategory": "OperatingSystem",
-      "operatingSystem": "x86-64, AArch64, ARMv7-A, RV64 (QEMU, Intel N150, Pixel 7, STM32MP157D-DK1, Tang Mega 138K)",
+      "operatingSystem": "x86-64, AArch64, ARMv7-A, RV64, MIPS32, MIPS64 (QEMU, Intel N150, Pixel 7, STM32MP157D-DK1, Tang Mega 138K)",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "downloadUrl": "https://github.com/ferrix-os/ferrix/releases/latest",
       "url": "https://ferrix-os.org/"
@@ -67,7 +67,7 @@
         { "@type": "Question", "name": "Is any of it certified?",
           "acceptedAnswer": { "@type": "Answer", "text": "No. Certification of the kernel's core is an aim. A certification consultant, itself a Claude session, reviews every change to that core before it lands. That review is internal, not independent, and no outside assessor is involved." } },
         { "@type": "Question", "name": "Can I use it every day?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. Ferrix is an experimental system. It runs a desktop, a browser, a compiler and a game, but most of its tests run in QEMU, it has run on very few PCs and much of it is unfinished." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "Not yet as your only system. Ferrix is in beta. It runs a desktop, a browser, a compiler and a game, but most of its tests run in QEMU, it has run on very few PCs and much of it is unfinished." } },
         { "@type": "Question", "name": "Can I install it?",
           "acceptedAnswer": { "@type": "Answer", "text": "In a virtual machine, yes: the live ISO's installer puts Ferrix on a disk of its own, as a development preview. Attach the ISO as a disk and turn on the IOMMU first. Installing on a PC from a USB stick comes in a later release, because Ferrix does not read USB disks as disks yet. Do not put anything on it that you cannot lose." } },
         { "@type": "Question", "name": "How can I help?",
@@ -116,7 +116,7 @@
         <a class="btn btn-ghost" href="https://github.com/ferrix-os/ferrix">View the source</a>
         <a class="btn btn-ghost" href="#built">How the agents work &rarr;</a>
       </div>
-      <p class="arches">x86-64 &middot; AArch64 &middot; ARMv7-A &middot; RISC-V &middot; MIT licensed &middot; experimental</p>
+      <p class="arches">x86-64 &middot; AArch64 &middot; ARMv7-A &middot; RISC-V &middot; MIPS &middot; MIT licensed &middot; beta</p>
       <p class="arches">Latest: <a href="https://github.com/ferrix-os/ferrix/releases/tag/v0.3.1">v0.3.1</a>, 25 November 2026:
         memory under pressure survived, a hung service restarted instead of the machine, cheaper calls for games.</p>
     </div>
@@ -132,7 +132,7 @@
   <div class="wrap stats-in">
     <div><b>4,800+</b><span>commits on <code>main</code> since 11 September 2026</span></div>
     <div><b>1.3M+</b><span>lines of Rust in the main repository</span></div>
-    <div><b>3</b><span>architectures booted on every landing that changes the image</span></div>
+    <div><b>3</b><span><a href="https://github.com/ferrix-os/ferrix/blob/develop/src/kernel/core/arch/README.md">Tier 1</a> architectures, 6 supported in total</span></div>
     <div><b>1</b><span>person deciding what the fleet builds</span></div>
   </div>
 </section>
@@ -438,7 +438,7 @@ cargo xtask check</pre>
         session, reviews every change to that core before it lands. That review is internal, not
         independent, and no outside assessor is involved.</p></details>
     <details><summary>Can I use it every day?</summary>
-      <p>No. Ferrix is an experimental system. It runs a desktop, a browser, a compiler and a game, but
+      <p>Not yet as your only system. Ferrix is in beta. It runs a desktop, a browser, a compiler and a game, but
         most of its tests run in QEMU, it has run on very few PCs and much of it is unfinished.</p></details>
     <details><summary>Can I install it?</summary>
       <p>In a virtual machine, yes: the live ISO's installer puts Ferrix on a disk of its own, as a development
