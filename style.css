@@ -101,6 +101,9 @@ h1 code { font-size: .86em; }
 .stats-in > div:first-child { border-left: 0; padding-left: 0; }
 .stats b { display: block; font-size: 38px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
 .stats span { color: var(--muted); font-size: 15px; }
+.stats span a { color: inherit; border-bottom: 0; text-decoration: underline dotted; text-decoration-thickness: 1px;
+                text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); text-underline-offset: 4px; }
+.stats span a:hover, .stats span a:focus-visible { color: var(--text); text-decoration-style: solid; }
 
 /* gallery */
 .gallery-sec { padding-bottom: 0; }
